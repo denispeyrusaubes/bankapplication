@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: echo-service
+  labels:
+    app: bank
+    component: echo-service
+spec:
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 8080
+      name: echo    
+  selector:
+    app: bank
+    component: echo-pod

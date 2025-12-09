@@ -1,0 +1,12 @@
+1. NGINX Ingress controler must be installed
+
+    helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+    helm repo update
+    helm install my-ingress-nginx ingress-nginx/ingress-nginx --version 4.6.0 -n ingress-nginx --create-namespace
+
+2. URLs 
+
+Bank app : 
+    
+    kubectl  get services my-ingress-nginx-controller  -o=jsonpath='{.status.loadBalancer.ingress[0].hostname}'
+

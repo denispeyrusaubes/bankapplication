@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: client-deployment
+  labels:
+    app: bank
+    component: client-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bank
+      component: client-pod
+  template:
+    metadata:
+      labels:
+        app: bank
+        component: client-pod
+    spec:
+      containers:
+      - name: backadapter
+        image: {{ .Values.client.image.name }}:{{ .Values.client.image.tag }}
+        ports:
+        - name: http
+          containerPort: 8080
+        env:
+          - name: SPRING_APPLICATION_JSON
+            valueFrom:
+              configMapKeyRef:
+                name: microservice-config
+                key: config.json
+        startupProbe:
+          httpGet:
+            path: "/actuator/health"
+            port: "http"
+          initialDelaySeconds: 2
+          periodSeconds: 5
+          failureThreshold: 30

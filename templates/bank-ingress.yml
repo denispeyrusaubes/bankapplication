@@ -1,0 +1,39 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+
+metadata:
+  name: bank-ingress
+  annotations:
+spec:
+  ingressClassName: nginx
+  rules:
+  - http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: front-service
+            port:
+              number: 80
+      - path: /api
+        pathType: Prefix    
+        backend:
+          service:
+            name: bankadapter-service
+            port:
+              number: 80
+      - path: /swagger-ui
+        pathType: Prefix    
+        backend:
+          service:
+            name: bankadapter-service
+            port:
+              number: 80
+      - path: /echo
+        pathType: Prefix    
+        backend:
+          service:
+            name: echo-service
+            port:
+              number: 80

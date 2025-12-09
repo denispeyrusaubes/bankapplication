@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: echo-deployment
+  labels:
+    app: bank
+    component: echo-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bank
+      component: echo-pod
+  template:
+    metadata:
+      labels:
+        app: bank
+        component: echo-pod
+    spec:
+      containers:
+      - name: echo
+        image: jmalloc/echo-server
+        ports:
+        - name: echo
+          containerPort: 8080
+

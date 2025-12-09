@@ -1,0 +1,15 @@
+apiVersion: v1
+entries:
+  bank:
+  - apiVersion: v2
+    appVersion: 1.1.0
+    created: "2025-12-10T06:55:18.631845+11:00"
+    description: Version de base de l'application bancaire implémentée en microservices.
+      Le fonctionnel est OK. pas de chiffrement des communications, pas d'observabilité.
+    digest: 2f5b401fda81adf59856663f51c941f669c080cb06fc80d5f58ff242cee87474
+    name: bank
+    type: application
+    urls:
+    - https://denispeyrusaubes.github.io/bankapplication/bank-1.1.0.tgz
+    version: 1.1.0
+generated: "2025-12-10T06:55:18.630797+11:00"

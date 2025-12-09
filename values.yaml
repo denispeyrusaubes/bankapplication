@@ -1,0 +1,21 @@
+ingress:
+  rewrite: true
+bankfront:
+  image:
+    tag: 1.3.3
+    name: retengr/bankfront
+
+bankadapter:
+  image:
+    tag: 1.0.1
+    name: retengr/bankadapter
+
+client:
+  image:
+    tag: 1.0.4
+    name: retengr/client
+
+account:
+  image:
+    tag: 1.0.1
+    name: retengr/account

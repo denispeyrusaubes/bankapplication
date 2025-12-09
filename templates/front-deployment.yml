@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: front-deployment
+  labels:
+    app: bank
+    component: front-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bank
+      component: front-pod
+  template:
+    metadata:
+      labels:
+        app: bank
+        component: front-pod
+    spec:
+      containers:
+      - name: bankfront
+        image: {{ .Values.bankfront.image.name }}:{{ .Values.bankfront.image.tag }}
+        ports:
+          - name: http
+            containerPort: 80
+        startupProbe:
+          httpGet:
+            path: "/actuator/health"
+            port: "http"
+          initialDelaySeconds: 2
+          periodSeconds: 5
+          failureThreshold: 30
